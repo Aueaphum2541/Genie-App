@@ -1,0 +1,2585 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genie Food Allergy Guide</title>
+  <style>
+    :root {
+      --bg: #f6f8f4;
+      --ink: #17252a;
+      --muted: #667178;
+      --line: #d9e2df;
+      --surface: #ffffff;
+      --teal: #087f8c;
+      --teal-dark: #06626b;
+      --mint: #dff4ec;
+      --coral: #f97316;
+      --amber: #f5b700;
+      --rose: #d7263d;
+      --green: #2f855a;
+      --blue: #2b6cb0;
+      --shadow: 0 16px 36px rgba(23, 37, 42, 0.08);
+      --radius: 8px;
+      --focus: 0 0 0 3px rgba(8, 127, 140, 0.18);
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      color: #fff;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0)),
+        var(--teal);
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.9rem);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .segmented,
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 3px;
+      box-shadow: 0 8px 24px rgba(23, 37, 42, 0.05);
+    }
+
+    .segmented button,
+    .stepper button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      min-height: 34px;
+      padding: 7px 11px;
+      font-weight: 700;
+    }
+
+    .segmented button.active,
+    .stepper button.active {
+      color: #fff;
+      background: var(--teal);
+    }
+
+    .primary-btn,
+    .ghost-btn,
+    .danger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      font-weight: 750;
+      border: 1px solid transparent;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .primary-btn {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .primary-btn:hover {
+      background: var(--teal-dark);
+    }
+
+    .ghost-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .danger-btn {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid #efcaca;
+      background: #fff4f4;
+      color: #7a1622;
+      border-radius: var(--radius);
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #64101a;
+    }
+
+    .notice-icon {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.75fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .workspace,
+    .results-panel,
+    .block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .workspace {
+      min-width: 0;
+    }
+
+    .panel-head {
+      padding: 20px 20px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0;
+    }
+
+    .panel-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .panel-body {
+      padding: 20px;
+    }
+
+    .tabs-wrap {
+      overflow-x: auto;
+      padding: 0 0 14px;
+    }
+
+    .stepper {
+      min-width: max-content;
+      box-shadow: none;
+    }
+
+    .stepper button {
+      min-width: 112px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field,
+    .wide-field {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .wide-field {
+      grid-column: 1 / -1;
+    }
+
+    label,
+    .field-title {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-weight: 650;
+    }
+
+    .chip.active {
+      color: #053b42;
+      border-color: rgba(8, 127, 140, 0.35);
+      background: var(--mint);
+    }
+
+    .chip.urgent.active {
+      color: #7a1622;
+      border-color: rgba(215, 38, 61, 0.36);
+      background: #ffe3e7;
+    }
+
+    .chip.warn.active {
+      color: #6e3a00;
+      border-color: rgba(249, 115, 22, 0.36);
+      background: #fff0df;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .results-panel {
+      position: sticky;
+      top: 14px;
+      overflow: hidden;
+    }
+
+    .results-head {
+      padding: 18px;
+      color: #fff;
+      background: var(--teal);
+    }
+
+    .results-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: 0;
+    }
+
+    .risk-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .risk-label {
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .risk-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 850;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .meter {
+      height: 10px;
+      margin-top: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .meter span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: #fff;
+      transition: width 180ms ease;
+    }
+
+    .results-body {
+      padding: 0 18px 18px;
+    }
+
+    .result-section {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .result-section:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .result-section h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #eef6f7;
+      color: #074a52;
+      font-weight: 750;
+      font-size: 0.9rem;
+    }
+
+    .tag.alert {
+      background: #ffe3e7;
+      color: #7a1622;
+    }
+
+    .tag.care {
+      background: #fff2d2;
+      color: #654300;
+    }
+
+    .plain-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--ink);
+    }
+
+    .plain-list li {
+      margin: 7px 0;
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .menu-row {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px;
+      background: #fbfdfb;
+    }
+
+    .menu-row strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .menu-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .report-box {
+      width: 100%;
+      min-height: 140px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #fbfdfb;
+    }
+
+    .mini-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .status-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .scenario-shell {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 16px;
+      border: 1px solid #cfe4dd;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(223, 244, 236, 0.85), rgba(255, 255, 255, 0.94) 46%),
+        #fff;
+    }
+
+    .scenario-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .scenario-hero h3,
+    .scenario-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: 0;
+    }
+
+    .scenario-hero p,
+    .scenario-card p {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .scenario-card {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .scenario-card.accent {
+      border-color: rgba(8, 127, 140, 0.28);
+      background: #f7fffc;
+    }
+
+    .scenario-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .register-grid,
+    .api-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(74px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .calendar-day {
+      min-height: 82px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .calendar-day.today {
+      border-color: rgba(8, 127, 140, 0.58);
+      box-shadow: var(--focus);
+    }
+
+    .calendar-day.off {
+      color: var(--muted);
+      background: #f6f7f5;
+    }
+
+    .calendar-date {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .calendar-question {
+      display: -webkit-box;
+      overflow: hidden;
+      color: var(--ink);
+      font-size: 0.86rem;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+
+    .question-stage {
+      padding: 14px;
+      border: 1px solid rgba(8, 127, 140, 0.25);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .question-stage strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #edf7f4;
+      color: #07535a;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .scenario-answer {
+      min-height: 76px;
+      margin-top: 10px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 9px;
+      max-height: 310px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .timeline-item {
+      padding: 10px;
+      border-left: 3px solid var(--teal);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: #f8fbfa;
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .api-note {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ffe1b8;
+      border-radius: var(--radius);
+      background: #fff8ee;
+      color: #6e3a00;
+      font-size: 0.9rem;
+    }
+
+    .key-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .answer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .dot.warn {
+      background: var(--coral);
+    }
+
+    .dot.urgent {
+      background: var(--rose);
+    }
+
+    .empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      max-width: min(360px, calc(100vw - 36px));
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: var(--ink);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1060px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .results-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        padding: 12px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .top-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scenario-hero,
+      .scenario-grid,
+      .register-grid,
+      .api-grid,
+      .key-row {
+        grid-template-columns: 1fr;
+      }
+
+      .calendar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel-body,
+      .panel-head {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .stepper button {
+        min-width: 96px;
+      }
+
+      .brand h1 {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .top-actions,
+      .tabs-wrap,
+      .button-row,
+      .mini-actions,
+      .workspace {
+        display: none !important;
+      }
+
+      .app {
+        width: 100%;
+        padding: 0;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .results-panel {
+        border: 0;
+        box-shadow: none;
+      }
+
+      .results-head {
+        color: var(--ink);
+        background: #fff;
+        border-bottom: 2px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const labels = {
+      th: {
+        appName: "Genie Allergy Guide",
+        tagline: "ผู้ช่วยคัดกรองแพ้อาหารไทยแบบเข้าใจเมนูจริง",
+        safetyTitle: "ถ้ามีอาการรุนแรง ให้ขอความช่วยเหลือฉุกเฉินทันที",
+        safetyBody: "หายใจลำบาก แน่นคอ เสียงวี้ด หน้ามืด เป็นลม สับสน หรือมีอาการหลายระบบร่วมกัน ไม่ควรรอดูอาการ โทรเบอร์ฉุกเฉินในพื้นที่ของคุณทันที ในไทยใช้ 1669",
+        reset: "เริ่มใหม่",
+        copy: "คัดลอกสรุป",
+        download: "ดาวน์โหลดสรุป",
+        print: "พิมพ์",
+        previous: "ย้อนกลับ",
+        next: "ต่อไป",
+        done: "ดูผลรวม",
+        saved: "บันทึกในเครื่องนี้",
+        stepTitles: ["ข้อมูลพื้นฐาน", "อาหารที่สงสัย", "อาการ", "ประวัติแพ้", "ชีวิตประจำวัน"],
+        stepSubtitles: [
+          "กรอกเฉพาะข้อมูลที่ช่วยจัดลำดับความเสี่ยงและคำแนะนำ",
+          "ระบุเมนูหรือส่วนผสม ระบบจะดูสารก่อแพ้แฝงในบริบทอาหารไทย",
+          "เลือกอาการที่เกิดขึ้นจริงหลังรับประทานอาหาร",
+          "ประวัติส่วนตัวช่วยให้คำแนะนำระวังตัวแม่นขึ้น",
+          "ปรับคำแนะนำให้เข้ากับการกินนอกบ้าน โรงเรียน ครอบครัว และความกังวล"
+        ],
+        age: "อายุ",
+        ageHint: "ไม่บังคับ",
+        context: "ส่วนใหญ่มักกินอาหารที่ไหน",
+        contextOptions: {
+          home: "ที่บ้าน",
+          school: "โรงเรียน/มหาวิทยาลัย",
+          work: "ที่ทำงาน",
+          restaurant: "ร้านอาหาร",
+          travel: "เดินทาง/ท่องเที่ยว"
+        },
+        knownAllergens: "เคยรู้หรือสงสัยว่าแพ้อะไร",
+        knownHint: "เลือกได้หลายข้อ",
+        foodText: "เมนูหรืออาหารที่กินก่อนมีอาการ",
+        foodPlaceholder: "เช่น ส้มตำไทย, ผัดไทยกุ้ง, ชานม, ขนมปัง, แกงเขียวหวาน",
+        quickMenu: "เมนูไทยที่พบบ่อย",
+        suspectIngredients: "ส่วนผสมที่อยากให้จับตา",
+        timing: "เริ่มมีอาการหลังอาหารนานแค่ไหน",
+        amount: "ปริมาณที่กิน",
+        repeat: "เคยเกิดซ้ำกับอาหารเดิมหรือคล้ายกันกี่ครั้ง",
+        repeatValue: "{n} ครั้ง",
+        symptomGroups: "อาการที่เกิดขึ้น",
+        severity: "ความรุนแรงโดยรวม",
+        severityLow: "เบา",
+        severityHigh: "หนัก",
+        treatment: "หลังมีอาการได้ทำอะไรบ้าง",
+        conditions: "ประวัติหรือโรคร่วมที่เกี่ยวกับภูมิแพ้",
+        anxiety: "ความกังวลเรื่องอาหาร",
+        limitation: "อาหารแพ้กระทบการเข้าสังคมหรือการใช้ชีวิต",
+        needs: "สถานการณ์ที่อยากได้คำแนะนำ",
+        resultTitle: "ผลคัดกรองตอนนี้",
+        screeningOnly: "เพื่อคัดกรองและจัดลำดับความสำคัญ ไม่ใช่การวินิจฉัย",
+        riskLow: "ต่ำ",
+        riskModerate: "ปานกลาง",
+        riskHigh: "สูง",
+        riskUrgent: "ฉุกเฉิน",
+        priority: "ระดับเฝ้าระวัง",
+        noticed: "สิ่งที่ Genie สังเกต",
+        hiddenAllergens: "สารก่อแพ้ที่อาจซ่อนอยู่",
+        followUps: "คำถามถัดไปที่ควรถามตัวเองหรือถามร้าน",
+        actions: "สิ่งที่ควรทำต่อ",
+        menuIdeas: "เมนูที่น่าจะเริ่มคุยกับร้านได้ง่ายกว่า",
+        report: "สรุปสำหรับเก็บไว้คุยกับแพทย์/ผู้ปกครอง/ร้านอาหาร",
+        noData: "ยังไม่มีข้อมูลพอ",
+        noHidden: "ยังไม่พบสารก่อแพ้แฝงจากเมนูที่ระบุ",
+        noFollow: "กรอกอาหาร อาการ และช่วงเวลาที่เริ่มมีอาการเพื่อให้ระบบถามต่อได้ฉลาดขึ้น",
+        urgentAction: "หยุดกินอาหารที่สงสัย ขอความช่วยเหลือทันที และใช้ยาฉุกเฉินตามแผนแพทย์ถ้ามี",
+        highAction: "นัดพบแพทย์หรือ allergist เพื่อประเมินอย่างเป็นระบบ และหลีกเลี่ยงเมนู/ส่วนผสมที่สงสัยจนกว่าจะได้คำแนะนำ",
+        modAction: "จดเมนู เวลาเริ่มอาการ ส่วนผสม และรูปแบบอาการ ถ้าเกิดซ้ำหรือหนักขึ้นควรปรึกษาแพทย์",
+        lowAction: "ติดตามอาการและอ่านส่วนผสม โดยเฉพาะเมนูที่มีเครื่องปรุงรวมหลายอย่าง",
+        restaurantScript: "ประโยคถามร้าน",
+        copied: "คัดลอกสรุปแล้ว",
+        copyFailed: "คัดลอกไม่ได้ แต่ยังเลือกข้อความในกล่องสรุปได้",
+        downloaded: "ดาวน์โหลดสรุปแล้ว",
+        statusNormal: "กำลังประเมินแบบไม่ระบุตัวตนในเบราว์เซอร์นี้",
+        statusUrgent: "พบสัญญาณที่ควรจัดเป็นเหตุฉุกเฉิน",
+        reportGenerated: "สร้างจากข้อมูลที่ผู้ใช้กรอก ไม่ใช่ผลวินิจฉัยทางการแพทย์"
+      },
+      en: {
+        appName: "Genie Allergy Guide",
+        tagline: "A Thai-food-aware allergy screening companion",
+        safetyTitle: "If severe symptoms appear, get emergency help now",
+        safetyBody: "Trouble breathing, throat tightness, wheezing, dizziness, fainting, confusion, or symptoms across several body systems should not be watched at home. Call your local emergency number immediately. In Thailand, use 1669.",
+        reset: "Start over",
+        copy: "Copy summary",
+        download: "Download summary",
+        print: "Print",
+        previous: "Back",
+        next: "Next",
+        done: "Review",
+        saved: "Saved on this device",
+        stepTitles: ["Basics", "Suspected food", "Symptoms", "Allergy history", "Daily life"],
+        stepSubtitles: [
+          "Add only what helps prioritize risk and next steps",
+          "Name the menu or ingredients; Genie checks Thai hidden-allergen patterns",
+          "Select symptoms that actually happened after eating",
+          "Personal history helps shape safer guidance",
+          "Make the advice fit restaurants, school, family meals, and food anxiety"
+        ],
+        age: "Age",
+        ageHint: "Optional",
+        context: "Where do you usually eat?",
+        contextOptions: {
+          home: "Home",
+          school: "School / university",
+          work: "Work",
+          restaurant: "Restaurants",
+          travel: "Travel"
+        },
+        knownAllergens: "Known or suspected allergens",
+        knownHint: "Choose all that apply",
+        foodText: "Food or menu eaten before symptoms",
+        foodPlaceholder: "e.g. som tam, pad thai with shrimp, milk tea, bread, green curry",
+        quickMenu: "Common Thai menus",
+        suspectIngredients: "Ingredients to watch",
+        timing: "How soon did symptoms start?",
+        amount: "Amount eaten",
+        repeat: "How many times has this happened with the same or similar food?",
+        repeatValue: "{n} times",
+        symptomGroups: "Symptoms",
+        severity: "Overall severity",
+        severityLow: "Mild",
+        severityHigh: "Severe",
+        treatment: "What happened after symptoms started?",
+        conditions: "Allergy-related history",
+        anxiety: "Food anxiety",
+        limitation: "Impact on social life or daily eating",
+        needs: "Situations where you want guidance",
+        resultTitle: "Current screening result",
+        screeningOnly: "For screening and prioritization, not a diagnosis",
+        riskLow: "Low",
+        riskModerate: "Moderate",
+        riskHigh: "High",
+        riskUrgent: "Urgent",
+        priority: "Watch level",
+        noticed: "What Genie noticed",
+        hiddenAllergens: "Possible hidden allergens",
+        followUps: "Follow-up questions to ask yourself or the restaurant",
+        actions: "Next steps",
+        menuIdeas: "Menu ideas that may be easier to discuss with a restaurant",
+        report: "Summary for a clinician, caregiver, or restaurant",
+        noData: "Not enough information yet",
+        noHidden: "No hidden allergen pattern detected from the current menu",
+        noFollow: "Add food, symptoms, and timing so Genie can ask smarter follow-up questions",
+        urgentAction: "Stop eating the suspected food, get emergency help now, and use prescribed emergency medicine according to your care plan if available",
+        highAction: "Book a clinician or allergist visit for proper evaluation, and avoid suspected menus or ingredients until you receive medical guidance",
+        modAction: "Record the menu, timing, ingredients, and symptoms. If it repeats or worsens, speak with a healthcare professional",
+        lowAction: "Keep monitoring and check ingredients, especially Thai dishes with mixed sauces and condiments",
+        restaurantScript: "Restaurant script",
+        copied: "Summary copied",
+        copyFailed: "Copy failed, but you can still select the summary text",
+        downloaded: "Summary downloaded",
+        statusNormal: "Assessing anonymously in this browser",
+        statusUrgent: "Signals detected that should be treated as urgent",
+        reportGenerated: "Generated from user-entered information. This is not a medical diagnosis."
+      }
+    };
+
+    const allergens = {
+      shrimp: { th: "กุ้ง", en: "Shrimp" },
+      crab: { th: "ปู", en: "Crab" },
+      shellfish: { th: "หอย/สัตว์น้ำมีเปลือก", en: "Shellfish" },
+      fish: { th: "ปลา", en: "Fish" },
+      fishSauce: { th: "น้ำปลา", en: "Fish sauce" },
+      driedShrimp: { th: "กุ้งแห้ง", en: "Dried shrimp" },
+      shrimpPaste: { th: "กะปิ", en: "Shrimp paste" },
+      fermentedFish: { th: "ปลาร้า", en: "Fermented fish" },
+      peanut: { th: "ถั่วลิสง", en: "Peanut" },
+      egg: { th: "ไข่", en: "Egg" },
+      milk: { th: "นม", en: "Milk" },
+      wheat: { th: "แป้งสาลี/กลูเตน", en: "Wheat / gluten" },
+      soy: { th: "ถั่วเหลือง/ซีอิ๊ว", en: "Soy / soy sauce" },
+      sesame: { th: "งา", en: "Sesame" },
+      oysterSauce: { th: "ซอสหอยนางรม", en: "Oyster sauce" },
+      crossContact: { th: "ปนเปื้อนข้าม", en: "Cross-contact" }
+    };
+
+    const quickMenus = [
+      { id: "somtam", th: "ส้มตำ", en: "Som tam", aliases: ["ส้มตำ", "som tam", "papaya salad"], allergens: ["driedShrimp", "peanut", "fishSauce", "fermentedFish", "crab", "shrimpPaste", "crossContact"] },
+      { id: "padthai", th: "ผัดไทย", en: "Pad Thai", aliases: ["ผัดไทย", "pad thai"], allergens: ["shrimp", "driedShrimp", "peanut", "egg", "wheat", "soy", "fishSauce"] },
+      { id: "tomyum", th: "ต้มยำกุ้ง", en: "Tom yum goong", aliases: ["ต้มยำ", "tom yum", "ต้มยำกุ้ง"], allergens: ["shrimp", "shellfish", "fishSauce", "milk", "crossContact"] },
+      { id: "greenCurry", th: "แกงเขียวหวาน", en: "Green curry", aliases: ["แกงเขียว", "green curry"], allergens: ["shrimpPaste", "fishSauce", "fish", "crossContact"] },
+      { id: "padSeeEw", th: "ผัดซีอิ๊ว", en: "Pad see ew", aliases: ["ผัดซีอิ๊ว", "pad see ew"], allergens: ["wheat", "soy", "egg", "oysterSauce"] },
+      { id: "khaoSoi", th: "ข้าวซอย", en: "Khao soi", aliases: ["ข้าวซอย", "khao soi"], allergens: ["wheat", "egg", "soy", "fishSauce"] },
+      { id: "friedRice", th: "ข้าวผัด", en: "Fried rice", aliases: ["ข้าวผัด", "fried rice"], allergens: ["egg", "soy", "fishSauce", "shrimp", "crossContact"] },
+      { id: "mooPing", th: "หมูปิ้ง", en: "Moo ping", aliases: ["หมูปิ้ง", "moo ping"], allergens: ["soy", "fishSauce", "wheat"] },
+      { id: "milkTea", th: "ชานม", en: "Milk tea", aliases: ["ชานม", "milk tea", "thai tea", "ชาไทย"], allergens: ["milk"] },
+      { id: "bakery", th: "ขนมปัง/เค้ก", en: "Bread / cake", aliases: ["ขนมปัง", "เค้ก", "bread", "cake", "bakery"], allergens: ["wheat", "milk", "egg", "soy", "peanut"] }
+    ];
+
+    const symptoms = [
+      { id: "hives", group: "skin", level: 10, th: "ลมพิษ/ผื่นนูน", en: "Hives or raised rash" },
+      { id: "itch", group: "skin", level: 6, th: "คันหรือผื่นแดง", en: "Itching or red rash" },
+      { id: "swelling", group: "skin", level: 16, th: "บวมที่ปาก หน้า ตา", en: "Swelling of lips, face, or eyes" },
+      { id: "stomach", group: "gi", level: 7, th: "ปวดท้อง", en: "Stomach pain" },
+      { id: "vomit", group: "gi", level: 10, th: "คลื่นไส้/อาเจียน", en: "Nausea or vomiting" },
+      { id: "diarrhea", group: "gi", level: 8, th: "ท้องเสีย", en: "Diarrhea" },
+      { id: "cough", group: "resp", level: 18, th: "ไอ/เสียงวี้ด", en: "Cough or wheeze" },
+      { id: "throat", group: "resp", level: 28, th: "แน่นคอ/กลืนลำบาก", en: "Throat tightness or trouble swallowing" },
+      { id: "breath", group: "resp", level: 34, th: "หายใจลำบาก", en: "Trouble breathing" },
+      { id: "dizzy", group: "cardio", level: 24, th: "เวียนหัว/หน้ามืด", en: "Dizziness or lightheadedness" },
+      { id: "faint", group: "cardio", level: 34, th: "เป็นลมหรือเกือบเป็นลม", en: "Fainting or near-fainting" },
+      { id: "confusion", group: "neuro", level: 26, th: "สับสน/อ่อนแรงมาก", en: "Confusion or extreme weakness" }
+    ];
+
+    const symptomGroupLabels = {
+      th: { skin: "ผิวหนัง/บวม", gi: "ทางเดินอาหาร", resp: "หายใจ/คอ", cardio: "ความดัน/หน้ามืด", neuro: "ระบบประสาท" },
+      en: { skin: "Skin / swelling", gi: "Digestive", resp: "Breathing / throat", cardio: "Blood pressure / faintness", neuro: "Neurologic" }
+    };
+
+    const timingOptions = [
+      { id: "lt15", minutes: 15, th: "ภายใน 15 นาที", en: "Within 15 minutes" },
+      { id: "15to120", minutes: 120, th: "15 นาที - 2 ชั่วโมง", en: "15 minutes - 2 hours" },
+      { id: "2to6", minutes: 360, th: "2 - 6 ชั่วโมง", en: "2 - 6 hours" },
+      { id: "6to24", minutes: 1440, th: "6 - 24 ชั่วโมง", en: "6 - 24 hours" },
+      { id: "nextDay", minutes: 2880, th: "วันถัดไปหรือช้ากว่านั้น", en: "Next day or later" },
+      { id: "unknown", minutes: null, th: "ไม่แน่ใจ", en: "Not sure" }
+    ];
+
+    const amountOptions = [
+      { id: "taste", th: "ชิมนิดเดียว", en: "A small taste" },
+      { id: "normal", th: "ปริมาณปกติ", en: "Normal portion" },
+      { id: "large", th: "กินเยอะ", en: "Large portion" }
+    ];
+
+    const treatments = [
+      { id: "none", th: "ยังไม่ได้ทำอะไร", en: "No treatment yet" },
+      { id: "antihistamine", th: "กินยาแก้แพ้", en: "Took antihistamine" },
+      { id: "epi", th: "ใช้ epinephrine ตามแผนแพทย์", en: "Used prescribed epinephrine" },
+      { id: "clinic", th: "ไปคลินิก/โรงพยาบาล", en: "Went to clinic or hospital" },
+      { id: "er", th: "เข้าห้องฉุกเฉิน", en: "Emergency department visit" }
+    ];
+
+    const conditions = [
+      { id: "asthma", th: "หอบหืด", en: "Asthma" },
+      { id: "rhinitis", th: "ภูมิแพ้จมูก", en: "Allergic rhinitis" },
+      { id: "eczema", th: "ผื่นภูมิแพ้ผิวหนัง", en: "Atopic dermatitis / eczema" },
+      { id: "priorAna", th: "เคยแพ้รุนแรง/anaphylaxis", en: "Past anaphylaxis" },
+      { id: "family", th: "ครอบครัวมีประวัติแพ้", en: "Family allergy history" },
+      { id: "diagnosed", th: "เคยวินิจฉัยแพ้อาหาร", en: "Food allergy diagnosis" },
+      { id: "epiCarry", th: "มียาฉุกเฉินที่แพทย์สั่ง", en: "Has prescribed emergency medicine" }
+    ];
+
+    const needs = [
+      { id: "restaurant", th: "กินร้านอาหาร", en: "Restaurants" },
+      { id: "school", th: "โรงเรียน/โรงอาหาร", en: "School or cafeteria" },
+      { id: "family", th: "อาหารครอบครัว", en: "Family meals" },
+      { id: "labels", th: "อ่านฉลาก/อาหารสำเร็จรูป", en: "Labels and packaged food" },
+      { id: "travel", th: "เดินทาง", en: "Travel" }
+    ];
+
+    const menuRecommendations = [
+      {
+        id: "riceChicken",
+        allergens: ["soy", "fishSauce", "wheat"],
+        th: "ข้าวสวยกับไก่ย่าง/หมูย่างแบบไม่หมักซอส",
+        en: "Steamed rice with grilled chicken or pork, no mixed marinade",
+        script: {
+          th: "ขอไม่ใส่น้ำปลา ซีอิ๊ว ซอสหอยนางรม และไม่ใช้กระทะ/ตะแกรงร่วมกับอาหารทะเลได้ไหม",
+          en: "Can you make it without fish sauce, soy sauce, oyster sauce, and without shared seafood equipment?"
+        }
+      },
+      {
+        id: "clearSoup",
+        allergens: ["fishSauce", "soy", "egg", "shrimp"],
+        th: "แกงจืดหมู/ไก่แบบไม่ใส่ไข่และไม่ใช้น้ำซุปทะเล",
+        en: "Clear pork or chicken soup, no egg and no seafood stock",
+        script: {
+          th: "น้ำซุปมีผงปรุงรสทะเล กุ้งแห้ง น้ำปลา หรือไข่ไหม",
+          en: "Does the soup base contain seafood seasoning, dried shrimp, fish sauce, or egg?"
+        }
+      },
+      {
+        id: "fruitRice",
+        allergens: ["milk", "peanut", "wheat"],
+        th: "ข้าวสวย ผลไม้สด และโปรตีนที่รู้ส่วนผสมชัดเจน",
+        en: "Steamed rice, fresh fruit, and a clearly prepared protein",
+        script: {
+          th: "ขอแยกจากของทอด ของถั่ว และขนมที่มีนม/แป้งสาลีได้ไหม",
+          en: "Can this be kept separate from fried items, peanuts, and milk or wheat desserts?"
+        }
+      },
+      {
+        id: "vegGarlic",
+        allergens: ["soy", "oysterSauce", "wheat", "shrimpPaste"],
+        th: "ผัดผักกระเทียมแบบระบุเครื่องปรุงทีละอย่าง",
+        en: "Garlic stir-fried vegetables with each sauce confirmed",
+        script: {
+          th: "ขอใช้เกลือแทนซอสรวม และไม่ใส่ซอสหอยนางรม ซีอิ๊ว หรือกะปิได้ไหม",
+          en: "Can you use salt instead of mixed sauces, and skip oyster sauce, soy sauce, or shrimp paste?"
+        }
+      },
+      {
+        id: "ricePorridge",
+        allergens: ["egg", "fishSauce", "soy", "shrimp"],
+        th: "ข้าวต้มหมู/ไก่แบบไม่ใส่ไข่ ไม่โรยกุ้งแห้ง",
+        en: "Pork or chicken rice porridge, no egg and no dried shrimp topping",
+        script: {
+          th: "ขอไม่ใส่ไข่ กุ้งแห้ง น้ำปลา และขอทราบว่าน้ำซุปใช้อะไร",
+          en: "Please skip egg, dried shrimp, and fish sauce. What is in the soup base?"
+        }
+      }
+    ];
+
+    const initialState = {
+      lang: "th",
+      step: 0,
+      age: "",
+      context: "home",
+      knownAllergens: [],
+      foodText: "",
+      selectedMenus: [],
+      suspectedIngredients: [],
+      timing: "unknown",
+      amount: "normal",
+      repeat: 0,
+      symptoms: [],
+      severity: 2,
+      treatments: [],
+      conditions: [],
+      anxiety: 2,
+      limitation: 2,
+      needs: [],
+      registered: false,
+      profileName: "",
+      profileGoal: "",
+      startDate: todayISO(),
+      frequency: "daily",
+      currentScenarioId: "",
+      scenarioDayIndex: 0,
+      scenarioHistory: [],
+      customQuestionText: "",
+      customQuestions: [],
+      llmGenerated: [],
+      llmModel: "gpt-5.2",
+      llmStatus: "idle"
+    };
+
+    const dynamicLabels = {
+      th: {
+        scenarioTitle: "Dynamic Scenario",
+        scenarioSubtitle: "คำถามจะเปลี่ยนตามวัน ประวัติ อาหารที่สงสัย และคำตอบก่อนหน้า โดยระบบจำคำถามที่ถามแล้วเพื่อไม่ถามซ้ำ",
+        registerTitle: "Register",
+        registerHint: "ตั้งโปรไฟล์สำหรับแผนคำถามส่วนตัว ข้อมูลอยู่ในเครื่องนี้จนกว่าจะกดเริ่มใหม่",
+        displayName: "ชื่อที่ใช้ในแอป",
+        displayNamePlaceholder: "เช่น Genie User",
+        goal: "เป้าหมายของแผนนี้",
+        goalPlaceholder: "เช่น ลดความเสี่ยงเวลากินร้านอาหาร / เตรียมข้อมูลพบแพทย์",
+        startDate: "วันเริ่มแผน",
+        frequency: "ความถี่คำถาม",
+        daily: "ทุกวัน",
+        every2: "วันเว้นวัน",
+        weekly: "ทุกสัปดาห์",
+        registerButton: "ลงทะเบียนแผน",
+        registered: "ลงทะเบียนแล้ว",
+        calendarTitle: "ปฏิทินคำถาม",
+        todayQuestion: "คำถามรอบนี้",
+        answerPlaceholder: "พิมพ์คำตอบของผู้ใช้ เช่น กินอะไร มีอาการเมื่อไหร่ หรือร้านตอบว่าอะไร",
+        answer: "บันทึกคำตอบ",
+        skip: "ข้ามและไปคำถามถัดไป",
+        nextQuestion: "คำถามถัดไป",
+        addQuestion: "เพิ่มคำถามเอง",
+        customPlaceholder: "พิมพ์คำถามที่อยากให้ระบบถามในรอบถัดไป",
+        add: "เพิ่ม",
+        historyTitle: "ประวัติ Scenario",
+        noHistory: "ยังไม่มีประวัติคำถาม",
+        askedCount: "ถามแล้ว {n} คำถาม",
+        nonRepeat: "โหมดไม่ถามซ้ำ",
+        llmTitle: "LLM Direct API",
+        llmHint: "ใส่ API key เฉพาะตอนใช้งานใน browser นี้ key จะไม่ถูกเขียนลงไฟล์ HTML ถ้าเป็น production ควรใช้ backend proxy",
+        apiKey: "OpenAI API key",
+        apiPlaceholder: "วาง key ที่นี่ตอนใช้งาน",
+        model: "Model",
+        saveKey: "จำ key ในแท็บนี้",
+        clearKey: "ล้าง key",
+        generateLLM: "ให้ LLM สร้างคำถามใหม่",
+        keyReady: "มี key ใน session นี้",
+        keyMissing: "ยังไม่ได้ใส่ key",
+        llmWorking: "กำลังเรียก LLM...",
+        llmDone: "เพิ่มคำถามจาก LLM แล้ว",
+        llmFail: "เรียก LLM ไม่สำเร็จ ใช้ engine ในเครื่องแทน",
+        llmPrivacy: "เมื่อกดสร้าง ระบบจะส่งบริบทที่กรอกในแอปนี้ไปยัง OpenAI API เพื่อสร้างคำถามใหม่",
+        offDay: "พัก",
+        due: "ถาม",
+        sourceLocal: "Local engine",
+        sourceUser: "User question",
+        sourceLLM: "LLM",
+        notDiagnose: "ไม่ใช่การวินิจฉัย",
+        refreshPlan: "จัดคำถามใหม่"
+      },
+      en: {
+        scenarioTitle: "Dynamic Scenario",
+        scenarioSubtitle: "Questions adapt by date, history, suspected food, and prior answers. Asked questions are remembered so the next round is different.",
+        registerTitle: "Register",
+        registerHint: "Create a personal question plan. Data stays on this device until you start over.",
+        displayName: "App display name",
+        displayNamePlaceholder: "e.g. Genie User",
+        goal: "Plan goal",
+        goalPlaceholder: "e.g. lower restaurant risk / prepare for a clinician visit",
+        startDate: "Plan start date",
+        frequency: "Question frequency",
+        daily: "Daily",
+        every2: "Every other day",
+        weekly: "Weekly",
+        registerButton: "Register plan",
+        registered: "Registered",
+        calendarTitle: "Question calendar",
+        todayQuestion: "This round's question",
+        answerPlaceholder: "Type the user's answer, such as what they ate, symptom timing, or what the restaurant said",
+        answer: "Save answer",
+        skip: "Skip to next",
+        nextQuestion: "Next question",
+        addQuestion: "Add your own question",
+        customPlaceholder: "Type a question you want the system to ask in a future round",
+        add: "Add",
+        historyTitle: "Scenario history",
+        noHistory: "No scenario history yet",
+        askedCount: "{n} questions asked",
+        nonRepeat: "Non-repeating mode",
+        llmTitle: "LLM Direct API",
+        llmHint: "Enter the API key only when using this browser. It is not written into the HTML file. For production, use a backend proxy.",
+        apiKey: "OpenAI API key",
+        apiPlaceholder: "Paste key here when using",
+        model: "Model",
+        saveKey: "Keep key in this tab",
+        clearKey: "Clear key",
+        generateLLM: "Generate new questions with LLM",
+        keyReady: "Key available in this session",
+        keyMissing: "No key entered",
+        llmWorking: "Calling LLM...",
+        llmDone: "LLM questions added",
+        llmFail: "LLM call failed; local engine is still available",
+        llmPrivacy: "When you generate, this app sends the context entered here to the OpenAI API to create new questions.",
+        offDay: "Rest",
+        due: "Ask",
+        sourceLocal: "Local engine",
+        sourceUser: "User question",
+        sourceLLM: "LLM",
+        notDiagnose: "Not a diagnosis",
+        refreshPlan: "Re-plan"
+      }
+    };
+
+    let state = loadState();
+    const app = document.getElementById("app");
+    const toast = document.getElementById("toast");
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("genieAllergyState");
+        return normalizeState(raw ? { ...initialState, ...JSON.parse(raw) } : { ...initialState });
+      } catch (error) {
+        return normalizeState({ ...initialState });
+      }
+    }
+
+    function normalizeState(nextState) {
+      const arrayFields = [
+        "knownAllergens",
+        "selectedMenus",
+        "suspectedIngredients",
+        "symptoms",
+        "treatments",
+        "conditions",
+        "needs",
+        "scenarioHistory",
+        "customQuestions",
+        "llmGenerated"
+      ];
+      arrayFields.forEach((field) => {
+        if (!Array.isArray(nextState[field])) nextState[field] = [];
+      });
+      if (!nextState.startDate) nextState.startDate = todayISO();
+      if (!nextState.frequency) nextState.frequency = "daily";
+      if (!nextState.llmModel) nextState.llmModel = "gpt-5.2";
+      if (!Number.isFinite(Number(nextState.scenarioDayIndex))) nextState.scenarioDayIndex = 0;
+      return nextState;
+    }
+
+    function saveState() {
+      localStorage.setItem("genieAllergyState", JSON.stringify(state));
+    }
+
+    function L(key) {
+      return labels[state.lang][key];
+    }
+
+    function D(key) {
+      return dynamicLabels[state.lang][key];
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function addDays(dateValue, days) {
+      const date = new Date(`${dateValue || todayISO()}T00:00:00`);
+      date.setDate(date.getDate() + days);
+      return date.toISOString().slice(0, 10);
+    }
+
+    function formatShortDate(dateValue) {
+      return new Intl.DateTimeFormat(state.lang === "th" ? "th-TH" : "en-US", {
+        month: "short",
+        day: "numeric"
+      }).format(new Date(`${dateValue}T00:00:00`));
+    }
+
+    function getApiKey() {
+      return sessionStorage.getItem("genieOpenAIKey") || "";
+    }
+
+    function setApiKey(value) {
+      if (value) {
+        sessionStorage.setItem("genieOpenAIKey", value);
+      } else {
+        sessionStorage.removeItem("genieOpenAIKey");
+      }
+    }
+
+    function tr(item) {
+      return item[state.lang] || item.en || item.th || "";
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function toggleArray(list, value) {
+      return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+    }
+
+    function selectedKnownAndSuspected() {
+      return unique([...state.knownAllergens, ...state.suspectedIngredients]);
+    }
+
+    function unique(values) {
+      return [...new Set(values.filter(Boolean))];
+    }
+
+    function detectMenusFromText() {
+      const text = state.foodText.toLowerCase();
+      return quickMenus.filter((menu) =>
+        menu.aliases.some((alias) => text.includes(alias.toLowerCase()))
+      ).map((menu) => menu.id);
+    }
+
+    function getActiveMenus() {
+      const detected = detectMenusFromText();
+      return quickMenus.filter((menu) => state.selectedMenus.includes(menu.id) || detected.includes(menu.id));
+    }
+
+    function hiddenAllergens() {
+      const fromMenus = getActiveMenus().flatMap((menu) => menu.allergens);
+      const fromText = [];
+      const text = state.foodText.toLowerCase();
+      Object.entries(allergens).forEach(([id, label]) => {
+        if (text.includes(label.en.toLowerCase()) || text.includes(label.th.toLowerCase())) {
+          fromText.push(id);
+        }
+      });
+      return unique([...fromMenus, ...fromText, ...state.suspectedIngredients]);
+    }
+
+    function groupCount() {
+      return unique(symptoms.filter((symptom) => state.symptoms.includes(symptom.id)).map((symptom) => symptom.group)).length;
+    }
+
+    function hasSymptom(ids) {
+      return ids.some((id) => state.symptoms.includes(id));
+    }
+
+    function isUrgent() {
+      const severeResp = hasSymptom(["breath", "throat"]);
+      const faintness = hasSymptom(["faint", "confusion"]);
+      const wheezePlus = state.symptoms.includes("cough") && state.severity >= 4;
+      const multisystemSevere = groupCount() >= 2 && state.severity >= 4 && (hasSymptom(["swelling", "vomit", "dizzy"]) || state.symptoms.length >= 4);
+      return severeResp || faintness || wheezePlus || multisystemSevere;
+    }
+
+    function riskScore() {
+      if (isUrgent()) return 100;
+      const selectedSymptoms = symptoms.filter((symptom) => state.symptoms.includes(symptom.id));
+      const symptomScore = selectedSymptoms.reduce((sum, symptom) => sum + symptom.level, 0);
+      const timingWeight = { lt15: 17, "15to120": 14, "2to6": 8, "6to24": 4, nextDay: 2, unknown: 4 }[state.timing] || 0;
+      const repeatWeight = Math.min(Number(state.repeat || 0), 5) * 5;
+      const conditionWeight = state.conditions.reduce((sum, condition) => {
+        if (condition === "priorAna") return sum + 16;
+        if (condition === "asthma") return sum + 10;
+        if (condition === "diagnosed") return sum + 10;
+        if (condition === "epiCarry") return sum + 8;
+        return sum + 4;
+      }, 0);
+      const exposureOverlap = hiddenAllergens().filter((item) => selectedKnownAndSuspected().includes(item)).length;
+      const exposureWeight = Math.min(hiddenAllergens().length * 2 + exposureOverlap * 8, 22);
+      const treatmentWeight = state.treatments.includes("er") ? 14 : state.treatments.includes("clinic") ? 8 : state.treatments.includes("epi") ? 15 : 0;
+      const amountWeight = state.amount === "taste" ? 3 : state.amount === "large" ? 8 : 5;
+      const severityWeight = Number(state.severity || 0) * 5;
+      return Math.max(0, Math.min(98, symptomScore + timingWeight + repeatWeight + conditionWeight + exposureWeight + treatmentWeight + amountWeight + severityWeight - 16));
+    }
+
+    function riskCategory(score) {
+      if (isUrgent() || score >= 75) return { id: "urgent", label: L("riskUrgent"), color: "var(--rose)" };
+      if (score >= 50) return { id: "high", label: L("riskHigh"), color: "var(--coral)" };
+      if (score >= 25) return { id: "moderate", label: L("riskModerate"), color: "var(--amber)" };
+      return { id: "low", label: L("riskLow"), color: "var(--green)" };
+    }
+
+    function followUps() {
+      const activeMenus = getActiveMenus().map((menu) => menu.id);
+      const h = hiddenAllergens();
+      const f = [];
+      const th = state.lang === "th";
+
+      if (activeMenus.includes("somtam")) {
+        f.push(th ? "ส้มตำใส่กุ้งแห้ง ถั่วลิสง ปู ปลาร้า น้ำปลา หรือกะปิไหม" : "Did the som tam include dried shrimp, peanut, crab, fermented fish, fish sauce, or shrimp paste?");
+        f.push(th ? "ครกหรือช้อนที่ใช้ตำร่วมกับเมนูทะเลหรือถั่วหรือไม่" : "Was the mortar or utensil shared with seafood or peanut dishes?");
+      }
+
+      if (h.some((item) => ["shrimp", "crab", "shellfish", "driedShrimp", "shrimpPaste"].includes(item))) {
+        f.push(th ? "เมนูนี้มีน้ำสต็อกทะเล ซอสหอยนางรม หรือเครื่องปรุงจากกุ้ง/ปูแฝงอยู่ไหม" : "Could the dish contain seafood stock, oyster sauce, or shrimp/crab-based seasoning?");
+      }
+
+      if (h.some((item) => ["milk", "wheat"].includes(item)) || activeMenus.includes("bakery") || activeMenus.includes("milkTea")) {
+        f.push(th ? "มีนมข้น นมผง ครีม เนย แป้งสาลี หรือไข่ในซอส/ขนมหรือไม่" : "Could sauces or desserts contain condensed milk, milk powder, cream, butter, wheat, or egg?");
+      }
+
+      if (h.some((item) => ["soy", "wheat", "oysterSauce"].includes(item))) {
+        f.push(th ? "มีซีอิ๊ว ซอสปรุงรส ซอสหอยนางรม เส้นบะหมี่ หรือแป้งชุบทอดไหม" : "Does it contain soy sauce, seasoning sauce, oyster sauce, wheat noodles, or batter?");
+      }
+
+      if (state.timing === "lt15" || state.timing === "15to120") {
+        f.push(th ? "อาการเริ่มเร็วและเกิดกับอาหารเดิมซ้ำไหม โดยเฉพาะถ้ามีผื่น บวม หายใจ หรือหน้ามืดร่วมด้วย" : "Did the fast reaction repeat with the same food, especially with rash, swelling, breathing symptoms, or dizziness?");
+      }
+
+      if (state.timing === "6to24" || state.timing === "nextDay") {
+        f.push(th ? "อาการช้าเกิดซ้ำทุกครั้งหลังอาหารเดิมไหม และมีปัจจัยอื่นเช่นอาหารเสีย การติดเชื้อ หรือแพ้อาหารแบบไม่ใช่ IgE หรือไม่" : "For delayed symptoms, did it repeat reliably after the same food, and could food poisoning, infection, intolerance, or non-IgE allergy be involved?");
+      }
+
+      if (state.anxiety >= 4 || state.limitation >= 4) {
+        f.push(th ? "ควรวางแผนประโยคถามร้าน เมนูสำรอง และการแจ้งโรงเรียน/ครอบครัวไว้ล่วงหน้าหรือไม่" : "Would a restaurant script, backup meal, and school/family communication plan reduce daily burden?");
+      }
+
+      if (!f.length && (state.foodText || state.symptoms.length || state.timing !== "unknown")) {
+        f.push(th ? "ลองจดเมนูทั้งหมด เครื่องปรุง เวลาเริ่มอาการ และรูปถ่ายฉลากไว้ในครั้งถัดไป" : "Next time, record the full menu, sauces, onset time, and photos of labels or ingredients.");
+      }
+
+      return unique(f).slice(0, 6);
+    }
+
+    function actionItems(category) {
+      const items = [];
+      if (category.id === "urgent") items.push(L("urgentAction"));
+      if (category.id === "high") items.push(L("highAction"));
+      if (category.id === "moderate") items.push(L("modAction"));
+      if (category.id === "low") items.push(L("lowAction"));
+
+      const th = state.lang === "th";
+      if (state.needs.includes("restaurant")) {
+        items.push(th ? "ก่อนสั่งอาหาร ให้ถามแยกเรื่องน้ำปลา ซีอิ๊ว ซอสหอยนางรม กะปิ กุ้งแห้ง ถั่ว และอุปกรณ์ปรุงร่วม" : "Before ordering, ask separately about fish sauce, soy sauce, oyster sauce, shrimp paste, dried shrimp, peanut, and shared equipment.");
+      }
+      if (state.needs.includes("school")) {
+        items.push(th ? "ทำรายการอาหารที่หลีกเลี่ยงและอาการฉุกเฉินให้ครูหรือโรงอาหารเห็นชัดเจน" : "Give teachers or cafeteria staff a clear avoid list and emergency symptom plan.");
+      }
+      if (state.needs.includes("labels")) {
+        items.push(th ? "อ่านฉลากทุกครั้ง โดยเฉพาะคำว่า อาจมี, ผลิตในโรงงานเดียวกับ, โปรตีนจากนม, แป้งสาลี, ถั่วเหลือง" : "Check labels for may contain, shared facility, milk protein, wheat, and soy wording.");
+      }
+      return items.slice(0, 6);
+    }
+
+    function recommendedMenus() {
+      const suspects = new Set(selectedKnownAndSuspected());
+      const hidden = new Set(hiddenAllergens());
+      const blocked = new Set([...suspects, ...hidden].filter((item) => item !== "crossContact"));
+      const scored = menuRecommendations.map((menu) => {
+        const overlap = menu.allergens.filter((allergen) => blocked.has(allergen));
+        const score = overlap.length;
+        return { ...menu, overlap, score };
+      }).sort((a, b) => a.score - b.score);
+      return scored.slice(0, 3);
+    }
+
+    function formatAllergenList(items) {
+      if (!items.length) return L("noHidden");
+      return items.map((id) => allergens[id] ? allergens[id][state.lang] : id).join(", ");
+    }
+
+    function reportText() {
+      const score = riskScore();
+      const category = riskCategory(score);
+      const activeMenus = getActiveMenus().map(tr);
+      const selectedSymptoms = symptoms.filter((symptom) => state.symptoms.includes(symptom.id)).map(tr);
+      const selectedConditions = conditions.filter((condition) => state.conditions.includes(condition.id)).map(tr);
+      const selectedTreatments = treatments.filter((treatment) => state.treatments.includes(treatment.id)).map(tr);
+      const selectedNeeds = needs.filter((need) => state.needs.includes(need.id)).map(tr);
+      const line = state.lang === "th" ? {
+        title: "สรุป Genie Allergy Guide",
+        generated: "หมายเหตุ",
+        risk: "ระดับคัดกรอง",
+        food: "อาหาร/เมนู",
+        hidden: "สารก่อแพ้ที่อาจเกี่ยวข้อง",
+        timing: "เวลาเริ่มอาการ",
+        symptoms: "อาการ",
+        repeat: "เกิดซ้ำ",
+        treatment: "การดูแลหลังมีอาการ",
+        history: "ประวัติร่วม",
+        context: "บริบทการกิน",
+        life: "ผลกระทบชีวิตประจำวัน",
+        needs: "ต้องการคำแนะนำเรื่อง",
+        questions: "คำถามต่อที่ควรเก็บข้อมูล",
+        no: "ไม่มีข้อมูล"
+      } : {
+        title: "Genie Allergy Guide Summary",
+        generated: "Note",
+        risk: "Screening level",
+        food: "Food / menu",
+        hidden: "Possible related allergens",
+        timing: "Onset timing",
+        symptoms: "Symptoms",
+        repeat: "Repeated episodes",
+        treatment: "Care after symptoms",
+        history: "Related history",
+        context: "Eating context",
+        life: "Daily-life impact",
+        needs: "Guidance needed for",
+        questions: "Follow-up questions to collect",
+        no: "No information"
+      };
+
+      const timing = timingOptions.find((item) => item.id === state.timing);
+      const context = labels[state.lang].contextOptions[state.context];
+      return [
+        line.title,
+        `${line.generated}: ${L("reportGenerated")}`,
+        `${line.risk}: ${category.label} (${score}/100)`,
+        `${line.food}: ${state.foodText || activeMenus.join(", ") || line.no}`,
+        `${line.hidden}: ${formatAllergenList(hiddenAllergens())}`,
+        `${line.timing}: ${timing ? tr(timing) : line.no}`,
+        `${line.symptoms}: ${selectedSymptoms.join(", ") || line.no}`,
+        `${line.repeat}: ${L("repeatValue").replace("{n}", state.repeat)}`,
+        `${line.treatment}: ${selectedTreatments.join(", ") || line.no}`,
+        `${line.history}: ${selectedConditions.join(", ") || line.no}`,
+        `${line.context}: ${context || line.no}`,
+        `${line.life}: ${L("anxiety")} ${state.anxiety}/5, ${L("limitation")} ${state.limitation}/5`,
+        `${line.needs}: ${selectedNeeds.join(", ") || line.no}`,
+        `${line.questions}:`,
+        ...followUps().map((question) => `- ${question}`)
+      ].join("\n");
+    }
+
+    function scenarioPool() {
+      const hidden = formatAllergenList(hiddenAllergens());
+      const menuName = state.foodText || getActiveMenus().map(tr).join(", ") || (state.lang === "th" ? "มื้อล่าสุด" : "the latest meal");
+      const base = [
+        {
+          id: "meal-last-ingredients",
+          domain: "food",
+          tags: hiddenAllergens(),
+          weight: 18,
+          source: "local",
+          th: `มื้อล่าสุด (${menuName}) มีส่วนผสมหรือเครื่องปรุงอะไรบ้าง โดยเฉพาะ ${hidden}`,
+          en: `What ingredients and seasonings were in the latest meal (${menuName}), especially ${hidden}?`
+        },
+        {
+          id: "timing-detail",
+          domain: "symptoms",
+          weight: 17,
+          source: "local",
+          th: "อาการแรกเริ่มขึ้นเวลาไหน หลังจากกินไปกี่นาที และอาการแรกคืออะไร",
+          en: "What time did the first symptom start, how many minutes after eating, and what was the first symptom?"
+        },
+        {
+          id: "repeat-pattern",
+          domain: "history",
+          weight: 16,
+          source: "local",
+          th: "อาหารเดิมหรือส่วนผสมคล้ายกันเคยทำให้เกิดอาการแบบนี้ซ้ำหรือไม่ แต่ละครั้งเหมือนหรือต่างกันอย่างไร",
+          en: "Has the same food or a similar ingredient caused this again, and how were the episodes similar or different?"
+        },
+        {
+          id: "restaurant-cross-contact",
+          domain: "restaurant",
+          tags: ["crossContact"],
+          weight: 15,
+          source: "local",
+          th: "ร้านใช้อุปกรณ์ร่วมกับอาหารทะเล ถั่ว ไข่ นม หรือแป้งสาลีหรือไม่",
+          en: "Did the restaurant use shared equipment with seafood, peanuts, egg, milk, or wheat?"
+        },
+        {
+          id: "sauce-check",
+          domain: "hidden",
+          tags: ["fishSauce", "soy", "oysterSauce", "shrimpPaste"],
+          weight: 15,
+          source: "local",
+          th: "ซอสหรือเครื่องปรุงมีน้ำปลา ซีอิ๊ว ซอสหอยนางรม กะปิ ผงปรุงรส หรือกุ้งแห้งไหม",
+          en: "Did any sauce or seasoning contain fish sauce, soy sauce, oyster sauce, shrimp paste, seasoning powder, or dried shrimp?"
+        },
+        {
+          id: "label-photo",
+          domain: "labels",
+          weight: 12,
+          source: "local",
+          th: "ถ้าเป็นอาหารสำเร็จรูป มีฉลากหรือรูปส่วนผสมที่บันทึกไว้หรือไม่ มีคำว่า อาจมี หรือผลิตในโรงงานเดียวกับ ไหม",
+          en: "For packaged food, do you have the label or ingredient photo, and does it say may contain or shared facility?"
+        },
+        {
+          id: "emergency-readiness",
+          domain: "safety",
+          urgent: true,
+          weight: 20,
+          source: "local",
+          th: "ถ้าเกิดอาการหายใจลำบาก แน่นคอ หน้ามืด หรือเป็นลม แผนฉุกเฉินและเบอร์ติดต่ออยู่ตรงไหน",
+          en: "If breathing trouble, throat tightness, dizziness, or fainting happens, where is the emergency plan and contact number?"
+        },
+        {
+          id: "medication-history",
+          domain: "treatment",
+          weight: 14,
+          source: "local",
+          th: "หลังมีอาการ ใช้ยาอะไร ใช้เมื่อไหร่ และอาการดีขึ้นภายในกี่นาที",
+          en: "After symptoms started, what medicine was used, when was it used, and how many minutes until improvement?"
+        },
+        {
+          id: "safe-menu-list",
+          domain: "lifestyle",
+          weight: 10,
+          source: "local",
+          th: "มีเมนูไทย 3 เมนูที่เคยกินแล้วปลอดภัยหรือมั่นใจเรื่องส่วนผสมไหม",
+          en: "What are three Thai dishes you have eaten safely or can verify clearly?"
+        },
+        {
+          id: "school-work-plan",
+          domain: "school",
+          weight: 10,
+          source: "local",
+          th: "ที่โรงเรียน ที่ทำงาน หรือโรงอาหาร ใครควรรู้เรื่องอาหารที่ต้องหลีกเลี่ยงและอาการเตือน",
+          en: "At school, work, or the cafeteria, who should know the avoid list and warning symptoms?"
+        },
+        {
+          id: "anxiety-trigger",
+          domain: "quality",
+          weight: 10,
+          source: "local",
+          th: "สถานการณ์ไหนทำให้กังวลเรื่องอาหารมากที่สุด และอะไรจะช่วยให้รู้สึกปลอดภัยขึ้น",
+          en: "Which eating situation creates the most anxiety, and what would make it feel safer?"
+        },
+        {
+          id: "family-meal",
+          domain: "family",
+          weight: 9,
+          source: "local",
+          th: "อาหารครอบครัวจานไหนใช้หม้อ กระทะ น้ำมัน หรือเครื่องปรุงร่วมกับอาหารที่สงสัย",
+          en: "Which family dishes share pots, pans, oil, or seasonings with the suspected food?"
+        },
+        {
+          id: "portion-threshold",
+          domain: "food",
+          weight: 11,
+          source: "local",
+          th: "อาการเกิดหลังชิมนิดเดียวหรือหลังกินปริมาณปกติ และเคยกินน้อยกว่านี้แล้วไม่เป็นอะไรไหม",
+          en: "Did symptoms happen after a small taste or a normal portion, and have smaller amounts ever been tolerated?"
+        },
+        {
+          id: "delayed-symptoms",
+          domain: "symptoms",
+          weight: 9,
+          source: "local",
+          th: "ถ้าอาการมาช้า มีอาหารอื่น ยา ออกกำลังกาย การติดเชื้อ หรืออาหารเสียที่อาจเกี่ยวข้องไหม",
+          en: "If symptoms were delayed, could another food, medicine, exercise, infection, or spoiled food be involved?"
+        },
+        {
+          id: "doctor-summary-gap",
+          domain: "clinical",
+          weight: 13,
+          source: "local",
+          th: "ข้อมูลอะไรยังขาดสำหรับเล่าให้แพทย์ฟัง เช่น เมนู เวลาเริ่มอาการ รูปฉลาก หรือรูปผื่น",
+          en: "What information is still missing for a clinician, such as menu, onset time, label photo, or rash photo?"
+        }
+      ];
+
+      return [...base, ...state.customQuestions, ...state.llmGenerated]
+        .filter((question) => question && question.id)
+        .map((question) => ({
+          weight: 8,
+          domain: "general",
+          source: "local",
+          ...question
+        }));
+    }
+
+    function questionText(question) {
+      return question[state.lang] || question.text || question.en || question.th || "";
+    }
+
+    function sourceLabel(source) {
+      if (source === "user") return D("sourceUser");
+      if (source === "llm") return D("sourceLLM");
+      return D("sourceLocal");
+    }
+
+    function askedQuestionIds() {
+      return new Set(state.scenarioHistory.map((item) => item.id));
+    }
+
+    function questionScore(question) {
+      const hidden = new Set(hiddenAllergens());
+      const selected = new Set(selectedKnownAndSuspected());
+      const score = riskScore();
+      let value = Number(question.weight || 0);
+      if ((question.tags || []).some((tag) => hidden.has(tag) || selected.has(tag))) value += 16;
+      if (question.domain === "restaurant" && (state.context === "restaurant" || state.needs.includes("restaurant"))) value += 12;
+      if (question.domain === "school" && (state.context === "school" || state.needs.includes("school"))) value += 10;
+      if (question.domain === "labels" && state.needs.includes("labels")) value += 10;
+      if (question.domain === "quality" && (state.anxiety >= 4 || state.limitation >= 4)) value += 10;
+      if (question.domain === "safety" && (score >= 50 || state.conditions.includes("asthma") || state.conditions.includes("priorAna"))) value += 14;
+      if (question.domain === "symptoms" && state.symptoms.length) value += 7;
+      value += Math.max(0, 6 - Math.abs((state.scenarioHistory.length % 6) - (value % 6)));
+      return value;
+    }
+
+    function chooseNextQuestion() {
+      const asked = askedQuestionIds();
+      const pool = scenarioPool();
+      const available = pool.filter((question) => !asked.has(question.id));
+      if (available.length) {
+        return available.sort((a, b) => questionScore(b) - questionScore(a))[0];
+      }
+
+      const cycle = state.scenarioHistory.length + 1;
+      const generated = {
+        id: `cycle-${cycle}-${Date.now()}`,
+        domain: "adaptive",
+        source: "local",
+        weight: 10,
+        th: `รอบที่ ${cycle}: วันนี้มีอาหารใหม่ ร้านใหม่ หรืออาการใหม่ที่ควรเพิ่มลงในประวัติหรือไม่`,
+        en: `Round ${cycle}: Is there a new food, restaurant, or symptom pattern to add to the history today?`
+      };
+      state.customQuestions.push(generated);
+      return generated;
+    }
+
+    function currentScenarioQuestion() {
+      const pool = scenarioPool();
+      if (state.currentScenarioId) {
+        const current = pool.find((question) => question.id === state.currentScenarioId);
+        if (current && !askedQuestionIds().has(current.id)) return current;
+      }
+      const next = chooseNextQuestion();
+      state.currentScenarioId = next.id;
+      saveState();
+      return next;
+    }
+
+    function scheduledOnOffset(offset) {
+      if (state.frequency === "weekly") return offset % 7 === 0;
+      if (state.frequency === "every2") return offset % 2 === 0;
+      return true;
+    }
+
+    function previewQuestionForOffset(offset) {
+      const asked = askedQuestionIds();
+      const available = scenarioPool()
+        .filter((question) => !asked.has(question.id))
+        .sort((a, b) => questionScore(b) - questionScore(a));
+      if (!available.length) return chooseNextQuestion();
+      return available[offset % available.length];
+    }
+
+    function scenarioCalendar() {
+      return Array.from({ length: 7 }, (_, offset) => {
+        const date = addDays(state.startDate || todayISO(), offset);
+        return {
+          date,
+          due: scheduledOnOffset(offset),
+          today: date === todayISO(),
+          question: scheduledOnOffset(offset) ? previewQuestionForOffset(offset) : null
+        };
+      });
+    }
+
+    function appendScenarioAnswer(answer, skipped = false) {
+      const question = currentScenarioQuestion();
+      state.scenarioHistory.unshift({
+        id: question.id,
+        question: questionText(question),
+        answer: skipped ? "" : answer.trim(),
+        skipped,
+        source: question.source || "local",
+        domain: question.domain || "general",
+        date: new Date().toISOString()
+      });
+      state.currentScenarioId = "";
+      state.scenarioDayIndex = Number(state.scenarioDayIndex || 0) + 1;
+      saveState();
+      render();
+    }
+
+    function addCustomQuestion() {
+      const text = (state.customQuestionText || "").trim();
+      if (!text) return;
+      state.customQuestions.push({
+        id: `user-${Date.now()}`,
+        source: "user",
+        domain: "custom",
+        weight: 22,
+        th: text,
+        en: text
+      });
+      state.customQuestionText = "";
+      state.currentScenarioId = "";
+      saveState();
+      render();
+    }
+
+    function scenarioContextForLLM() {
+      const selectedSymptoms = symptoms.filter((symptom) => state.symptoms.includes(symptom.id)).map(tr);
+      return {
+        language: state.lang,
+        profile: {
+          name: state.profileName || "User",
+          goal: state.profileGoal,
+          age: state.age,
+          context: labels[state.lang].contextOptions[state.context]
+        },
+        risk: riskCategory(riskScore()).label,
+        suspectedFood: state.foodText || getActiveMenus().map(tr).join(", "),
+        possibleHiddenAllergens: formatAllergenList(hiddenAllergens()),
+        symptoms: selectedSymptoms,
+        timing: tr(timingOptions.find((item) => item.id === state.timing) || {}),
+        askedQuestions: state.scenarioHistory.map((item) => item.question).slice(0, 30),
+        userGoal: state.profileGoal,
+        calendarFrequency: state.frequency
+      };
+    }
+
+    function extractResponseText(data) {
+      if (data.output_text) return data.output_text;
+      if (!Array.isArray(data.output)) return "";
+      return data.output
+        .flatMap((item) => item.content || [])
+        .map((content) => content.text || content.value || "")
+        .join("\n")
+        .trim();
+    }
+
+    async function generateLLMQuestions() {
+      const key = getApiKey();
+      if (!key) {
+        showToast(D("keyMissing"));
+        return;
+      }
+
+      state.llmStatus = "working";
+      saveState();
+      render();
+
+      try {
+        const context = scenarioContextForLLM();
+        const response = await fetch("https://api.openai.com/v1/responses", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${key}`
+          },
+          body: JSON.stringify({
+            model: state.llmModel || "gpt-5.2",
+            store: false,
+            max_output_tokens: 1200,
+            instructions: "You generate concise, non-repeating food-allergy screening follow-up questions for a user-facing ThaiFoodAllergy-AI app. Do not diagnose. Do not ask for personal identifiers. Avoid repeating any asked question. Return only JSON matching the schema.",
+            input: `Create 5 new dynamic scenario questions. User context: ${JSON.stringify(context)}`,
+            text: {
+              format: {
+                type: "json_schema",
+                name: "dynamic_scenario_questions",
+                strict: true,
+                schema: {
+                  type: "object",
+                  additionalProperties: false,
+                  properties: {
+                    questions: {
+                      type: "array",
+                      minItems: 3,
+                      maxItems: 5,
+                      items: {
+                        type: "object",
+                        additionalProperties: false,
+                        properties: {
+                          text: { type: "string" },
+                          domain: { type: "string" },
+                          reason: { type: "string" }
+                        },
+                        required: ["text", "domain", "reason"]
+                      }
+                    }
+                  },
+                  required: ["questions"]
+                }
+              }
+            }
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`OpenAI API returned ${response.status}`);
+        }
+
+        const data = await response.json();
+        const parsed = JSON.parse(extractResponseText(data));
+        const existing = new Set([...scenarioPool().map(questionText), ...state.scenarioHistory.map((item) => item.question)]);
+        const incoming = (parsed.questions || [])
+          .map((item, index) => ({
+            id: `llm-${Date.now()}-${index}`,
+            source: "llm",
+            domain: item.domain || "llm",
+            weight: 24,
+            th: item.text,
+            en: item.text,
+            reason: item.reason || ""
+          }))
+          .filter((item) => item.th && !existing.has(item.th));
+
+        state.llmGenerated = [...incoming, ...state.llmGenerated].slice(0, 30);
+        state.currentScenarioId = "";
+        state.llmStatus = "idle";
+        saveState();
+        render();
+        showToast(D("llmDone"));
+      } catch (error) {
+        state.llmStatus = "idle";
+        saveState();
+        render();
+        showToast(D("llmFail"));
+      }
+    }
+
+    function renderHeader(category) {
+      return `
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">G</div>
+            <div>
+              <h1>${L("appName")}</h1>
+              <p>${L("tagline")}</p>
+            </div>
+          </div>
+          <div class="top-actions">
+            <span class="status-note"><span class="dot ${category.id === "urgent" ? "urgent" : category.id === "high" ? "warn" : ""}"></span>${category.id === "urgent" ? L("statusUrgent") : L("statusNormal")}</span>
+            <div class="segmented" aria-label="Language">
+              <button type="button" data-lang="th" class="${state.lang === "th" ? "active" : ""}">TH</button>
+              <button type="button" data-lang="en" class="${state.lang === "en" ? "active" : ""}">EN</button>
+            </div>
+            <button type="button" class="ghost-btn" data-action="reset">${L("reset")}</button>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderUrgentNotice(category) {
+      if (category.id !== "urgent") return "";
+      return `
+        <section class="notice" role="alert">
+          <span class="notice-icon">!</span>
+          <div>
+            <strong>${L("safetyTitle")}</strong>
+            <span>${L("safetyBody")}</span>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderStepper() {
+      return `
+        <div class="tabs-wrap">
+          <nav class="stepper" aria-label="Assessment steps">
+            ${labels[state.lang].stepTitles.map((title, index) => `
+              <button type="button" data-step="${index}" class="${state.step === index ? "active" : ""}">${index + 1}. ${title}</button>
+            `).join("")}
+          </nav>
+        </div>
+      `;
+    }
+
+    function chip(items, selected, group, extraClass = "") {
+      return `
+        <div class="chips">
+          ${items.map((item) => `
+            <button type="button" class="chip ${selected.includes(item.id) ? "active" : ""} ${extraClass}" data-toggle="${group}" data-value="${item.id}">
+              ${tr(item)}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function allergenChips(selected, group) {
+      return `
+        <div class="chips">
+          ${Object.entries(allergens).filter(([id]) => id !== "crossContact").map(([id, item]) => `
+            <button type="button" class="chip ${selected.includes(id) ? "active" : ""}" data-toggle="${group}" data-value="${id}">
+              ${item[state.lang]}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderBasics() {
+      return `
+        <div class="field-grid">
+          <div class="field">
+            <label for="age">${L("age")} <span class="hint">${L("ageHint")}</span></label>
+            <input id="age" type="number" min="0" max="120" value="${escapeHtml(state.age)}" data-field="age" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="context">${L("context")}</label>
+            <select id="context" data-field="context">
+              ${Object.entries(labels[state.lang].contextOptions).map(([id, text]) => `
+                <option value="${id}" ${state.context === id ? "selected" : ""}>${text}</option>
+              `).join("")}
+            </select>
+          </div>
+          <div class="wide-field">
+            <div class="field-title">${L("knownAllergens")}</div>
+            <div class="hint">${L("knownHint")}</div>
+            ${allergenChips(state.knownAllergens, "knownAllergens")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFood() {
+      return `
+        <div class="field-grid">
+          <div class="wide-field">
+            <label for="foodText">${L("foodText")}</label>
+            <textarea id="foodText" data-field="foodText" placeholder="${escapeHtml(L("foodPlaceholder"))}">${escapeHtml(state.foodText)}</textarea>
+          </div>
+          <div class="wide-field">
+            <div class="field-title">${L("quickMenu")}</div>
+            ${chip(quickMenus, state.selectedMenus, "selectedMenus")}
+          </div>
+          <div class="wide-field">
+            <div class="field-title">${L("suspectIngredients")}</div>
+            ${allergenChips(state.suspectedIngredients, "suspectedIngredients")}
+          </div>
+          <div class="field">
+            <label for="timing">${L("timing")}</label>
+            <select id="timing" data-field="timing">
+              ${timingOptions.map((item) => `<option value="${item.id}" ${state.timing === item.id ? "selected" : ""}>${tr(item)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label for="amount">${L("amount")}</label>
+            <select id="amount" data-field="amount">
+              ${amountOptions.map((item) => `<option value="${item.id}" ${state.amount === item.id ? "selected" : ""}>${tr(item)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="wide-field">
+            <label for="repeat">${L("repeat")}</label>
+            <input id="repeat" type="range" min="0" max="5" step="1" value="${state.repeat}" data-field="repeat">
+            <div class="hint">${L("repeatValue").replace("{n}", state.repeat)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSymptoms() {
+      const grouped = symptoms.reduce((acc, symptom) => {
+        acc[symptom.group] = acc[symptom.group] || [];
+        acc[symptom.group].push(symptom);
+        return acc;
+      }, {});
+
+      return `
+        <div class="field-grid">
+          <div class="wide-field">
+            <div class="field-title">${L("symptomGroups")}</div>
+            ${Object.entries(grouped).map(([group, items]) => `
+              <div class="field">
+                <div class="hint">${symptomGroupLabels[state.lang][group]}</div>
+                ${chip(items, state.symptoms, "symptoms", ["resp", "cardio", "neuro"].includes(group) ? "urgent" : group === "gi" ? "warn" : "")}
+              </div>
+            `).join("")}
+          </div>
+          <div class="wide-field">
+            <label for="severity">${L("severity")}</label>
+            <input id="severity" type="range" min="1" max="5" step="1" value="${state.severity}" data-field="severity">
+            <div class="hint">${L("severityLow")} ${state.severity}/5 ${L("severityHigh")}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHistory() {
+      return `
+        <div class="field-grid">
+          <div class="wide-field">
+            <div class="field-title">${L("conditions")}</div>
+            ${chip(conditions, state.conditions, "conditions")}
+          </div>
+          <div class="wide-field">
+            <div class="field-title">${L("treatment")}</div>
+            ${chip(treatments, state.treatments, "treatments")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLife() {
+      return `
+        <div class="field-grid">
+          <div class="wide-field">
+            <label for="anxiety">${L("anxiety")}</label>
+            <input id="anxiety" type="range" min="1" max="5" step="1" value="${state.anxiety}" data-field="anxiety">
+            <div class="hint">${state.anxiety}/5</div>
+          </div>
+          <div class="wide-field">
+            <label for="limitation">${L("limitation")}</label>
+            <input id="limitation" type="range" min="1" max="5" step="1" value="${state.limitation}" data-field="limitation">
+            <div class="hint">${state.limitation}/5</div>
+          </div>
+          <div class="wide-field">
+            <div class="field-title">${L("needs")}</div>
+            ${chip(needs, state.needs, "needs")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScenarioHub() {
+      const question = currentScenarioQuestion();
+      const calendar = scenarioCalendar();
+      const hasKey = Boolean(getApiKey());
+      const history = state.scenarioHistory.slice(0, 8);
+      const askedLabel = D("askedCount").replace("{n}", state.scenarioHistory.length);
+      const latestHistory = history.length ? history.map((item) => `
+        <div class="timeline-item">
+          <strong>${escapeHtml(item.question)}</strong>
+          <p>${escapeHtml(item.skipped ? D("skip") : item.answer || "-")}</p>
+          <p>${new Date(item.date).toLocaleString(state.lang === "th" ? "th-TH" : "en-US")} · ${sourceLabel(item.source)}</p>
+        </div>
+      `).join("") : `<span class="empty">${D("noHistory")}</span>`;
+
+      return `
+        <section class="scenario-shell">
+          <div class="scenario-hero">
+            <div>
+              <h3>${D("scenarioTitle")}</h3>
+              <p>${D("scenarioSubtitle")}</p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">${state.registered ? D("registered") : D("registerTitle")}</span>
+              <span class="tag care">${D("nonRepeat")}</span>
+              <span class="tag">${askedLabel}</span>
+            </div>
+          </div>
+
+          <div class="scenario-grid">
+            <div class="scenario-card">
+              <h3>${D("registerTitle")}</h3>
+              <p>${D("registerHint")}</p>
+              <div class="register-grid">
+                <div class="field">
+                  <label for="profileName">${D("displayName")}</label>
+                  <input id="profileName" type="text" value="${escapeHtml(state.profileName)}" data-field="profileName" placeholder="${escapeHtml(D("displayNamePlaceholder"))}">
+                </div>
+                <div class="field">
+                  <label for="startDate">${D("startDate")}</label>
+                  <input id="startDate" type="date" value="${escapeHtml(state.startDate)}" data-field="startDate">
+                </div>
+                <div class="wide-field">
+                  <label for="profileGoal">${D("goal")}</label>
+                  <textarea id="profileGoal" data-field="profileGoal" placeholder="${escapeHtml(D("goalPlaceholder"))}">${escapeHtml(state.profileGoal)}</textarea>
+                </div>
+                <div class="field">
+                  <label for="frequency">${D("frequency")}</label>
+                  <select id="frequency" data-field="frequency">
+                    <option value="daily" ${state.frequency === "daily" ? "selected" : ""}>${D("daily")}</option>
+                    <option value="every2" ${state.frequency === "every2" ? "selected" : ""}>${D("every2")}</option>
+                    <option value="weekly" ${state.frequency === "weekly" ? "selected" : ""}>${D("weekly")}</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>&nbsp;</label>
+                  <button type="button" class="primary-btn" data-action="register">${state.registered ? D("registered") : D("registerButton")}</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="scenario-card accent">
+              <h3>${D("todayQuestion")}</h3>
+              <div class="question-stage">
+                <div class="question-meta">
+                  <span class="meta-pill">${sourceLabel(question.source)}</span>
+                  <span class="meta-pill">${question.domain || "adaptive"}</span>
+                  <span class="meta-pill">${D("notDiagnose")}</span>
+                </div>
+                <strong>${escapeHtml(questionText(question))}</strong>
+                ${question.reason ? `<p>${escapeHtml(question.reason)}</p>` : ""}
+                <textarea class="scenario-answer" data-scenario-answer placeholder="${escapeHtml(D("answerPlaceholder"))}"></textarea>
+                <div class="answer-actions">
+                  <button type="button" class="primary-btn" data-action="answerScenario">${D("answer")}</button>
+                  <button type="button" class="ghost-btn" data-action="skipScenario">${D("skip")}</button>
+                  <button type="button" class="ghost-btn" data-action="refreshScenario">${D("refreshPlan")}</button>
+                </div>
+              </div>
+              <div class="field" style="margin-top:12px;">
+                <label for="customQuestionText">${D("addQuestion")}</label>
+                <textarea id="customQuestionText" data-field="customQuestionText" placeholder="${escapeHtml(D("customPlaceholder"))}">${escapeHtml(state.customQuestionText)}</textarea>
+                <div class="answer-actions">
+                  <button type="button" class="ghost-btn" data-action="addCustom">${D("add")}</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="scenario-card">
+              <h3>${D("llmTitle")}</h3>
+              <p>${D("llmHint")}</p>
+              <div class="api-grid">
+                <div class="field">
+                  <label for="llmModel">${D("model")}</label>
+                  <input id="llmModel" type="text" value="${escapeHtml(state.llmModel)}" data-field="llmModel">
+                </div>
+                <div class="field">
+                  <label>${hasKey ? D("keyReady") : D("keyMissing")}</label>
+                  <div class="key-row">
+                    <input type="password" data-secret="apiKey" autocomplete="off" placeholder="${escapeHtml(D("apiPlaceholder"))}">
+                    <button type="button" class="ghost-btn" data-action="clearKey">${D("clearKey")}</button>
+                  </div>
+                </div>
+              </div>
+              <div class="api-note">${D("llmPrivacy")}</div>
+              <div class="answer-actions">
+                <button type="button" class="primary-btn" data-action="generateLLM" ${state.llmStatus === "working" ? "disabled" : ""}>
+                  ${state.llmStatus === "working" ? D("llmWorking") : D("generateLLM")}
+                </button>
+              </div>
+            </div>
+
+            <div class="scenario-card full">
+              <h3>${D("calendarTitle")}</h3>
+              <div class="calendar-grid">
+                ${calendar.map((slot) => `
+                  <div class="calendar-day ${slot.today ? "today" : ""} ${slot.due ? "" : "off"}">
+                    <span class="calendar-date">${formatShortDate(slot.date)} · ${slot.due ? D("due") : D("offDay")}</span>
+                    <span class="calendar-question">${slot.question ? escapeHtml(questionText(slot.question)) : D("offDay")}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="scenario-card full">
+              <h3>${D("historyTitle")}</h3>
+              <div class="timeline">${latestHistory}</div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCurrentStep() {
+      const renderers = [renderBasics, renderFood, renderSymptoms, renderHistory, renderLife];
+      return renderers[state.step]();
+    }
+
+    function renderWorkspace() {
+      const lastStep = state.step === labels[state.lang].stepTitles.length - 1;
+      return `
+        <section class="workspace">
+          <div class="panel-head">
+            ${renderStepper()}
+            <h2>${labels[state.lang].stepTitles[state.step]}</h2>
+            <p>${labels[state.lang].stepSubtitles[state.step]}</p>
+          </div>
+          <div class="panel-body">
+            ${renderScenarioHub()}
+            ${renderCurrentStep()}
+            <div class="button-row">
+              <button type="button" class="ghost-btn" data-action="prev" ${state.step === 0 ? "disabled" : ""}>${L("previous")}</button>
+              <span class="status-note"><span class="dot"></span>${L("saved")}</span>
+              <button type="button" class="primary-btn" data-action="next">${lastStep ? L("done") : L("next")}</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTagList(items, alert = false) {
+      if (!items.length) return `<span class="empty">${L("noHidden")}</span>`;
+      return `<div class="tag-list">${items.map((id) => `<span class="tag ${alert ? "alert" : ""}">${allergens[id] ? allergens[id][state.lang] : id}</span>`).join("")}</div>`;
+    }
+
+    function renderResults() {
+      const score = riskScore();
+      const category = riskCategory(score);
+      const hidden = hiddenAllergens();
+      const overlap = hidden.filter((id) => selectedKnownAndSuspected().includes(id));
+      const questions = followUps();
+      const actions = actionItems(category);
+      const menus = recommendedMenus();
+      const report = reportText();
+
+      return `
+        <aside class="results-panel">
+          <div class="results-head" style="background:${category.color}">
+            <h2>${L("resultTitle")}</h2>
+            <div class="risk-line">
+              <div class="risk-label">${category.label}</div>
+              <span class="risk-pill">${L("priority")}</span>
+            </div>
+            <div class="meter" aria-hidden="true"><span style="width:${score}%"></span></div>
+            <p style="margin:10px 0 0;">${L("screeningOnly")}</p>
+          </div>
+          <div class="results-body">
+            <section class="result-section">
+              <h3>${L("noticed")}</h3>
+              ${overlap.length ? renderTagList(overlap, true) : `<span class="empty">${state.lang === "th" ? "ยังไม่พบรายการที่ตรงกับประวัติแพ้ที่เลือก" : "No selected known allergen overlap yet"}</span>`}
+            </section>
+            <section class="result-section">
+              <h3>${L("hiddenAllergens")}</h3>
+              ${renderTagList(hidden)}
+            </section>
+            <section class="result-section">
+              <h3>${L("followUps")}</h3>
+              ${questions.length ? `<ul class="plain-list">${questions.map((item) => `<li>${item}</li>`).join("")}</ul>` : `<span class="empty">${L("noFollow")}</span>`}
+            </section>
+            <section class="result-section">
+              <h3>${L("actions")}</h3>
+              <ul class="plain-list">${actions.map((item) => `<li>${item}</li>`).join("")}</ul>
+            </section>
+            ${category.id === "urgent" ? "" : `
+              <section class="result-section">
+                <h3>${L("menuIdeas")}</h3>
+                <div class="menu-list">
+                  ${menus.map((menu) => `
+                    <div class="menu-row">
+                      <strong>${tr(menu)}</strong>
+                      <p>${L("restaurantScript")}: ${menu.script[state.lang]}</p>
+                      ${menu.overlap.length ? `<p>${state.lang === "th" ? "ต้องยืนยันเป็นพิเศษ" : "Confirm carefully"}: ${formatAllergenList(menu.overlap)}</p>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+            `}
+            <section class="result-section">
+              <h3>${L("report")}</h3>
+              <textarea class="report-box" readonly>${escapeHtml(report)}</textarea>
+              <div class="mini-actions">
+                <button type="button" class="ghost-btn" data-action="copy">${L("copy")}</button>
+                <button type="button" class="ghost-btn" data-action="download">${L("download")}</button>
+                <button type="button" class="ghost-btn" data-action="print">${L("print")}</button>
+              </div>
+            </section>
+          </div>
+        </aside>
+      `;
+    }
+
+    function render() {
+      const score = riskScore();
+      const category = riskCategory(score);
+      document.documentElement.lang = state.lang;
+      app.innerHTML = `
+        ${renderHeader(category)}
+        ${renderUrgentNotice(category)}
+        <main class="layout">
+          ${renderWorkspace()}
+          ${renderResults()}
+        </main>
+      `;
+      bindEvents();
+    }
+
+    function bindEvents() {
+      app.querySelectorAll("[data-lang]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.lang = button.dataset.lang;
+          saveState();
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-step]").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.step = Number(button.dataset.step);
+          saveState();
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-field]").forEach((field) => {
+        const eventName = "change";
+        field.addEventListener(eventName, () => {
+          const key = field.dataset.field;
+          state[key] = field.type === "number" ? field.value : field.value;
+          if (["repeat", "severity", "anxiety", "limitation"].includes(key)) {
+            state[key] = Number(field.value);
+          }
+          saveState();
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const group = button.dataset.toggle;
+          const value = button.dataset.value;
+          state[group] = toggleArray(state[group], value);
+          saveState();
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-secret]").forEach((field) => {
+        field.addEventListener("change", () => {
+          setApiKey(field.value.trim());
+          field.value = "";
+          showToast(getApiKey() ? D("keyReady") : D("keyMissing"));
+          render();
+        });
+      });
+
+      app.querySelectorAll("[data-action]").forEach((button) => {
+        button.addEventListener("click", () => handleAction(button.dataset.action));
+      });
+    }
+
+    function handleAction(action) {
+      if (action === "prev") {
+        state.step = Math.max(0, state.step - 1);
+      }
+      if (action === "next") {
+        state.step = Math.min(labels[state.lang].stepTitles.length - 1, state.step + 1);
+      }
+      if (action === "reset") {
+        const lang = state.lang;
+        state = { ...initialState, lang };
+        setApiKey("");
+      }
+      if (action === "register") {
+        state.registered = true;
+      }
+      if (action === "answerScenario") {
+        const box = app.querySelector("[data-scenario-answer]");
+        appendScenarioAnswer(box ? box.value : "");
+        return;
+      }
+      if (action === "skipScenario") {
+        appendScenarioAnswer("", true);
+        return;
+      }
+      if (action === "refreshScenario") {
+        state.currentScenarioId = "";
+      }
+      if (action === "addCustom") {
+        const box = app.querySelector("#customQuestionText");
+        if (box) state.customQuestionText = box.value;
+        addCustomQuestion();
+        return;
+      }
+      if (action === "clearKey") {
+        setApiKey("");
+        showToast(D("keyMissing"));
+      }
+      if (action === "generateLLM") {
+        generateLLMQuestions();
+        return;
+      }
+      if (action === "copy") {
+        copyReport();
+        return;
+      }
+      if (action === "download") {
+        downloadReport();
+        return;
+      }
+      if (action === "print") {
+        window.print();
+        return;
+      }
+      saveState();
+      render();
+    }
+
+    async function copyReport() {
+      const text = reportText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(L("copied"));
+      } catch (error) {
+        const box = app.querySelector(".report-box");
+        if (box) {
+          box.focus();
+          box.select();
+        }
+        showToast(L("copyFailed"));
+      }
+    }
+
+    function downloadReport() {
+      const blob = new Blob([reportText()], { type: "text/plain;charset=utf-8" });
+      const link = document.createElement("a");
+      const date = new Date().toISOString().slice(0, 10);
+      link.href = URL.createObjectURL(blob);
+      link.download = `genie-allergy-summary-${date}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(link.href);
+      showToast(L("downloaded"));
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    render();
+  </script>
+</body>
+</html>
